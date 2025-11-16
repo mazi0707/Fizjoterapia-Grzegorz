@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<style>
+/* Custom styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero {
+background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('http://static.photos/medical/1200x630/2');
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+}
+/* Ensure content is not hidden under navbar */
+main {
+    padding-top: 80px;
+}
+
+/* Animation for service cards */
+.service-card:hover {
+transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+}
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon Fizjoterapii Grzegorza | Profesjonalna rehabilitacja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+
+</head>
+<body class="bg-gray-50">
+    <!-- Error handling for components -->
+    <script>
+        // Add error handling for component loading
+        window.addEventListener('error', function(e) {
+            console.error('Component loading error:', e);
+            // If navbar fails to load, show a fallback
+            if (e.filename && e.filename.includes('navbar.js')) {
+                document.body.innerHTML = `
+                    <div style="background: #f3f4f6; padding: 1rem; text-align: center;">
+                        <h1 style="color: #1f2937; margin: 0;">Salon Fizjoterapii Grzegorza</h1>
+                        <p style="color: #6b7280;">Kontakt: +48 123 456 789 | ul. Fizjoterapeutyczna 15, Warszawa</p>
+                    </div>
+                    <div style="padding: 2rem; text-align: center;">
+                        <h2 style="color: #dc2626;">Błąd ładowania komponentów strony</h2>
+                        <p>Proszę odświeżyć stronę lub sprawdzić połączenie internetowe.</p>
+                        <button onclick="location.reload()" style="background: #3b82f6; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.25rem; cursor: pointer;">
+                            Odśwież stronę
+                        </button>
+                    </div>
+                `;
+            }
+        });
+    </script>
+    <custom-navbar></custom-navbar>
+<main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="hero bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-2xl p-8 mb-12 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-10"></div>
+            <div class="max-w-2xl relative z-10">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 animate-fade-in-left">Fizjoterapia u Grzesia i Kasi</h1>
+                <p class="text-xl mb-8 animate-fade-in-left" style="animation-delay: 0.2s;">Zadbaj o swoje zdrowie z naszymi specjalistami</p>
+                <a href="#contact" class="bg-white text-blue-400 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 hover:scale-105 transition duration-300 inline-flex items-center shadow-lg hover:shadow-xl animate-bounce">
+                    <i data-feather="calendar" class="mr-3"></i>
+                    Umów wizytę już dziś!
+                </a>
+                <div class="mt-4 text-sm opacity-90 animate-fade-in-left" style="animation-delay: 0.4s;">
+                    🚗 Parking dostępny
+                </div>
+</div>
+            <div class="absolute right-8 top-1/2 transform -translate-y-1/2 text-6xl opacity-10 animate-float">
+                <i data-feather="activity"></i>
+            </div>
+        </section>
+<!-- About Section -->
+        <section id="about" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 transform hover:scale-105 transition-transform duration-300">Nasz Salon Fizjoterapii</h2>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="animate-fade-in-left">
+                    <p class="text-lg mb-4">Witamy w Salonie Fizjoterapii Grzegorza, gdzie profesjonalizm spotyka się z indywidualnym podejściem do każdego pacjenta.</p>
+                    <p class="text-lg mb-4">Nasz zespół doświadczonych fizjoterapeutów pomoże Ci wrócić do pełni sprawności i dobrego samopoczucia.</p>
+                    <p class="text-lg">Stosujemy nowoczesne metody terapii dostosowane do Twoich potrzeb.</p>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg animate-fade-in-right hover:shadow-2xl transition-shadow duration-500">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Nowoczesny salon fizjoterapii" class="w-full h-auto hover:scale-105 transition-transform duration-500">
+                </div>
+            </div>
+        </section>
+<!-- Therapists Section -->
+        <section id="therapists" class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Nasi Specjaliści</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Nasz doświadczony zespół fizjoterapeutów zapewnia profesjonalną opiekę i indywidualne podejście do każdego pacjenta</p>
+<div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+               <!-- Therapist Card 1 -->
+                <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:rotate-1">
+                    <div class="relative">
+                        <img src="https://huggingface.co/spaces/mazi4141/dodaj-do-zak-adki-nasi-specjali-ci-mgr-nq6l6nuw7hi/resolve/main/images/2.jpeg" alt="mgr Grzegorz Mazurek - Fizjoterapeuta" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium animate-pulse">
+                            5+ lat doświadczenia
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-blue-500/90 text-white px-3 py-1 rounded-full text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            Kliknij aby zobaczyć certyfikaty
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-1 hover:text-blue-600 transition-colors duration-300">mgr Grzegorz Mazurek</h3>
+                                <p class="text-blue-600 font-semibold text-lg">Fizjoterapeuta • Terapeuta manualny</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center hover:bg-blue-200 transition-colors duration-300">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed hover:text-gray-700 transition-colors duration-300">Absolwent Akademii Wychowania Fizycznego z wieloletnim doświadczeniem w terapii manualnej i powięziowej. Specjalizuje się w leczeniu schorzeń kręgosłupa i stawów.</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-800 mb-3">Specjalizacje:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-blue-100 transition-colors duration-300 transform hover:scale-105">Terapia manualna</span>
+                                <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-blue-100 transition-colors duration-300 transform hover:scale-105">Terapia powięziowa</span>
+                                <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-blue-100 transition-colors duration-300 transform hover:scale-105">Fizjoterapia</span>
+                                <span class="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-blue-100 transition-colors duration-300 transform hover:scale-105">Terapia bólu</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center text-sm text-gray-500 hover:text-green-600 transition-colors duration-300">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Certyfikowany terapeuta manualny
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Therapist Card 2 -->
+                <div class="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:-rotate-1">
+                    <div class="relative">
+                        <img src="https://huggingface.co/spaces/mazi4141/dodaj-do-zak-adki-nasi-specjali-ci-mgr-nq6l6nuw7hi/resolve/main/images/1.jpeg" alt="mgr Basia Nowak - Fizjoterapeutka" class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500">
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute top-4 right-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-medium animate-pulse">
+                            7+ lat doświadczenia
+                        </div>
+                        <div class="absolute bottom-4 left-4 bg-pink-500/90 text-white px-3 py-1 rounded-full text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            Kliknij aby zobaczyć certyfikaty
+</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-1 hover:text-pink-600 transition-colors duration-300">mgr Katarzyna Mazurek</h3>
+                                <p class="text-pink-600 font-semibold text-lg">Fizjoterapeuta • Specjalista od postawy</p>
+                            </div>
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex items-center justify-center hover:bg-pink-200 transition-colors duration-300">
+                                <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed hover:text-gray-700 transition-colors duration-300">Specjalistka w leczeniu wad postawy i skolioz, z pasją pomagająca pacjentom wrócić do zdrowia. Ekspert w dziedzinie rehabilitacji ortopedycznej.</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-gray-800 mb-3">Specjalizacje:</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-pink-50 text-pink-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-pink-100 transition-colors duration-300 transform hover:scale-105">Wady postawy</span>
+                                <span class="bg-pink-50 text-pink-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-pink-100 transition-colors duration-300 transform hover:scale-105">Skoliozy</span>
+                                <span class="bg-pink-50 text-pink-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-pink-100 transition-colors duration-300 transform hover:scale-105">Drenaż limfatyczny</span>
+                                <span class="bg-pink-50 text-pink-700 px-3 py-1 rounded-full text-sm font-medium hover:bg-pink-100 transition-colors duration-300 transform hover:scale-105">Masaż leczniczy</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center text-sm text-gray-500 hover:text-green-600 transition-colors duration-300">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Specjalista rehabilitacji ortopedycznej
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!-- Additional Info Section -->
+            <div class="mt-16 bg-gradient-to-r from-blue-50 to-pink-50 rounded-2xl p-8">
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">500+</h4>
+                        <p class="text-gray-600">Zadowolonych pacjentów</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">100%</h4>
+                        <p class="text-gray-600">Skuteczność terapii</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-800 mb-2">10+</h4>
+                        <p class="text-gray-600">Lat doświadczenia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Services Section -->
+        <section id="services" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 transform hover:scale-105 transition-transform duration-300">Nasze Usługi</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:rotate-1">
+                    <div class="text-blue-500 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        <i data-feather="activity" class="w-8 h-8 group-hover:animate-bounce"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-blue-600 transition-colors duration-300">Fizjoterapia</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Grzegorz Mazurek</p>
+                    <p class="text-gray-500 text-sm">Kompleksowa terapia ruchowa dla pełnej sprawności.</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:-rotate-1">
+                    <div class="text-blue-500 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        <i data-feather="hand" class="w-8 h-8 group-hover:animate-pulse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-blue-600 transition-colors duration-300">Terapia manualna</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Grzegorz Mazurek</p>
+                    <p class="text-gray-500 text-sm">Specjalistyczne techniki manualne dla łagodzenia bólu.</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:rotate-1">
+                    <div class="text-blue-500 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                        <i data-feather="layers" class="w-8 h-8 group-hover:animate-bounce"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-blue-600 transition-colors duration-300">Terapia powięziowa</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Grzegorz Mazurek</p>
+                    <p class="text-gray-500 text-sm">Leczenie schorzeń powięziowych i mięśniowo-powięziowych.</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:-rotate-1">
+                    <div class="text-pink-500 mb-4 group-hover:text-pink-600 transition-colors duration-300">
+                        <i data-feather="align-center" class="w-8 h-8 group-hover:animate-pulse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-pink-600 transition-colors duration-300">Wady postawy/Skoliozy</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Katarzyna Mazurek</p>
+                    <p class="text-gray-500 text-sm">Korekta wad postawy i leczenie skolioz.</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:rotate-1">
+                    <div class="text-pink-500 mb-4 group-hover:text-pink-600 transition-colors duration-300">
+                        <i data-feather="wind" class="w-8 h-8 group-hover:animate-bounce"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-pink-600 transition-colors duration-300">Masaż leczniczy</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Katarzyna Mazurek</p>
+                    <p class="text-gray-500 text-sm">Terapeutyczny masaż dla łagodzenia napięć mięśniowych.</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:-rotate-1">
+                    <div class="text-pink-500 mb-4 group-hover:text-pink-600 transition-colors duration-300">
+                        <i data-feather="droplet" class="w-8 h-8 group-hover:animate-pulse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-pink-600 transition-colors duration-300">Drenaż limfatyczny</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Katarzyna Mazurek</p>
+                    <p class="text-gray-500 text-sm">Specjalistyczny masaż limfatyczny dla redukcji obrzęków.</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:-rotate-1">
+                    <div class="text-pink-500 mb-4 group-hover:text-pink-600 transition-colors duration-300">
+                        <i data-feather="target" class="w-8 h-8 group-hover:animate-bounce"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-pink-600 transition-colors duration-300">Ćwiczenia usprawniające</h3>
+                    <p class="text-gray-600 text-sm mb-2 font-medium">Wykonuje: Katarzyna Mazurek</p>
+                    <p class="text-gray-500 text-sm">Indywidualnie dobrane ćwiczenia rehabilitacyjne.</p>
+                </div>
+            </div>
+</section>
+
+<!-- Certificates Section -->
+        <section id="certificates" class="mb-16 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-center mb-8 transform hover:scale-105 transition-transform duration-300">Certyfikaty i Kwalifikacje</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Grzegorz's Certificates -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+                    <div class="flex items-center mb-6">
+                        <img src="https://huggingface.co/spaces/mazi4141/dodaj-do-zak-adki-nasi-specjali-ci-mgr-nq6l6nuw7hi/resolve/main/images/2.jpeg" alt="mgr Kacper Nowak" class="w-16 h-16 rounded-full object-cover mr-4 border-4 border-white shadow-lg">
+<div>
+                            <h3 class="text-2xl font-bold text-blue-800">mgr Kacper Nowak</h3>
+                            <p class="text-blue-600 font-semibold">Certyfikaty i Kwalifikacje</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Terapia Manualna - Certyfikat OMT</h4>
+                                    <p class="text-gray-600 text-sm">Międzynarodowa Szkoła Ortopedycznej Terapia Manualnej (2019)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Terapia Powięziowa - Fascial Distortion Model</h4>
+                                    <p class="text-gray-600 text-sm">Stephen Typaldos FDM (2020)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Kinesiology Taping</h4>
+                                    <p class="text-gray-600 text-sm">International Kinesiology Taping Association (2018)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Dry Needling</h4>
+                                    <p class="text-gray-600 text-sm">Międzynarodowy Certyfikat (2021)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kasia's Certificates -->
+                <div class="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+                    <div class="flex items-center mb-6">
+                        <img src="https://huggingface.co/spaces/mazi4141/dodaj-do-zak-adki-nasi-specjali-ci-mgr-nq6l6nuw7hi/resolve/main/images/1.jpeg" alt="mgr Basia Nowak" class="w-16 h-16 rounded-full object-cover mr-4 border-4 border-white shadow-lg">
+<div>
+                            <h3 class="text-2xl font-bold text-pink-800">mgr Basia Nowak</h3>
+                            <p class="text-pink-600 font-semibold">Certyfikaty i Kwalifikacje</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Rehabilitacja wad postawy i skolioz</h4>
+                                    <p class="text-gray-600 text-sm">Metoda FITS - Funkcjonalna Indywidualna Terapia Skolioz (2017)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Drenaż limfatyczny - Metoda Vodder</h4>
+                                    <p class="text-gray-600 text-sm">International Vodder School (2019)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">Masaż leczniczy i sportowy</h4>
+                                    <p class="text-gray-600 text-sm">Polska Szkoła Masażu (2016)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-105">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-pink-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800">PNF - Proprioceptive Neuromuscular Facilitation</h4>
+                                    <p class="text-gray-600 text-sm">International PNF Association (2020)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Achievement Stats -->
+            <div class="mt-16 bg-gradient-to-r from-blue-50 via-pink-50 to-purple-50 rounded-2xl p-8 animate-fade-in-up">
+                <div class="grid md:grid-cols-4 gap-6 text-center">
+                    <div class="group hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-3xl font-bold text-gray-800 mb-2">15+</h4>
+                        <p class="text-gray-600">Certyfikatów</p>
+                    </div>
+                    
+                    <div class="group hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-r from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-3xl font-bold text-gray-800 mb-2">3</h4>
+                        <p class="text-gray-600">Międzynarodowe certyfikaty</p>
+                    </div>
+                    
+                    
+                    
+                    <div class="group hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:shadow-lg transition-shadow duration-300">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h4 class="text-3xl font-bold text-gray-800 mb-2">100%</h4>
+                        <p class="text-gray-600">Zaangażowania</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Contact Section -->
+        <section id="contact" class="bg-gradient-to-br from-blue-50 to-teal-50 rounded-2xl shadow-2xl p-8 mb-16 transform hover:shadow-3xl transition-all duration-500 scroll-mt-24">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent transform hover:scale-105 transition-transform duration-300">Umów wizytę</h2>
+                <p class="text-lg text-gray-600">Skontaktuj się z nami już dziś i zadbaj o swoje zdrowie!</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Contact Information -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-500 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                        <i data-feather="info" class="mr-3 text-blue-500"></i>
+                        Dane kontaktowe
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start group hover:bg-blue-50 p-3 rounded-lg transition-colors duration-300">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-blue-200 transition-colors duration-300">
+                                <i data-feather="map-pin" class="w-6 h-6 text-blue-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800 mb-1">Adres:</p>
+                                <p class="text-gray-600">Osiedle 1000-lecia Za Jastrzębie Zdrój (Szeroka) (Wejście od strony boiska szkolnego) <br>00-001 Warszawa</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start group hover:bg-green-50 p-3 rounded-lg transition-colors duration-300">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-green-200 transition-colors duration-300">
+                                <i data-feather="phone" class="w-6 h-6 text-green-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800 mb-1">Telefon:</p>
+                                <p class="text-gray-600">+48 603-577-353</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start group hover:bg-purple-50 p-3 rounded-lg transition-colors duration-300">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-purple-200 transition-colors duration-300">
+                                <i data-feather="mail" class="w-6 h-6 text-purple-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800 mb-1">Email:</p>
+                                <p class="text-gray-600">kontakt@fizjogrzegorz.pl</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start group hover:bg-orange-50 p-3 rounded-lg transition-colors duration-300">
+                            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mr-4 group-hover:bg-orange-200 transition-colors duration-300">
+                                <i data-feather="clock" class="w-6 h-6 text-orange-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-gray-800 mb-1">Godziny otwarcia:</p>
+                                <p class="text-gray-600">Pon-Pt: 8:00 - 20:00<br>Sob: 9:00 - 14:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Additional Contact Information -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-500 transform hover:-translate-y-1">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-800 flex items-center">
+                        <i data-feather="phone" class="mr-3 text-green-500"></i>
+                        Inne sposoby kontaktu
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-blue-800 mb-2">📞 Zadzwoń bezpośrednio</h4>
+                            <p class="text-blue-700">+48 603-577-535</p>
+                            <p class="text-sm text-blue-600 mt-1">Najszybszy sposób umówienia wizyty</p>
+                        </div>
+                        
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-green-800 mb-2">✉️ Wyślij email</h4>
+                            <p class="text-green-700">kontakt@fizjogrzegorz.pl</p>
+                            <p class="text-sm text-green-600 mt-1">Odpowiadamy w ciągu 2 godzin</p>
+                        </div>
+                        
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">🏢 Odwiedź nas osobiście</h4>
+                            <p class="text-purple-700">ul. Osiedle 1000-lecia<br>Jastrzębie Zdrój</p>
+                            <p class="text-sm text-purple-600 mt-1">Spokojna lokalizacja z parkingiem</p>
+                        </div>
+                        
+                        <div class="bg-orange-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-orange-800 mb-2">⏰ Godziny przyjęć</h4>
+                            <div class="text-orange-700 text-sm">
+                                <p>Poniedziałek - Piątek: 8:00 - 20:00</p>
+                                <p>Sobota: 9:00 - 14:00</p>
+                                <p>Niedziela: zamknięte</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+</div>
+        </section>
+<!-- Testimonials Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 transform hover:scale-105 transition-transform duration-300">Opinie naszych pacjentów</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:rotate-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-blue-500 flex items-center justify-center mr-4 group-hover:from-blue-500 group-hover:to-blue-600 transition-all duration-300">
+                            <i data-feather="user" class="text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Anna K.</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.1s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.2s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.3s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.4s;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">"Terapia u Grzegorza pomogła mi wrócić do pełnej sprawności po kontuzji kolana. Polecam każdemu!"</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:-rotate-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-400 to-pink-500 flex items-center justify-center mr-4 group-hover:from-pink-500 group-hover:to-pink-600 transition-all duration-300">
+                            <i data-feather="user" class="text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Marek Z.</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.2s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.3s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.4s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.5s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.6s;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">"Katarzyna wykazała się ogromną cierpliwością i profesjonalizmem w leczeniu mojej skoliozy. Efekty są niesamowite!"</p>
+                </div>
+                
+                <div class="group bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 transform hover:rotate-1">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-teal-400 to-teal-500 flex items-center justify-center mr-4 group-hover:from-teal-500 group-hover:to-teal-600 transition-all duration-300">
+                            <i data-feather="user" class="text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-800">Ewa P.</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.4s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.5s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.6s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.7s;"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current animate-pulse" style="animation-delay: 0.8s;"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 group-hover:text-gray-700 transition-colors duration-300">"Drenaż limfatyczny wykonany przez Kasię przyniósł mi ogromną ulgę. Polecam wszystkim z problemami obrzękowymi!"</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <custom-footer></custom-footer>
+<script>
+        // Only run feather.replace() if feather is available
+        if (typeof feather !== 'undefined') {
+            feather.replace();
+        } else {
+            console.warn('Feather icons not loaded');
+            // Replace feather icons with basic text
+            document.querySelectorAll('[data-feather]').forEach(function(icon) {
+                const iconName = icon.getAttribute('data-feather');
+                icon.textContent = '●';
+                icon.style.fontSize = '1.5em';
+            });
+        }
+        
+        // Enhanced smooth scrolling with offset for fixed navbar
+        function smoothScrollTo(targetId) {
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const offsetTop = targetElement.offsetTop - 100; // Account for fixed navbar
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // Add smooth scrolling to all anchor links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle navbar links
+            const navbarLinks = document.querySelectorAll('a[href^="#"]');
+            navbarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    smoothScrollTo(targetId);
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (mobileMenu && mobileMenu.classList.contains('open')) {
+                        mobileMenu.classList.remove('open');
+                    }
+                });
+            });
+            
+            // Add intersection observer for section highlighting
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.remove('text-blue-600', 'font-bold');
+                                if (link.getAttribute('href') === `#${id}`) {
+                                    link.classList.add('text-blue-600', 'font-bold');
+                                }
+                            });
+                        }
+                    });
+                }, {
+                    threshold: 0.3
+                });
+                
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+<!-- Debug information -->
+    <script>
+        console.log('Page loaded successfully');
+        console.log('Feather loaded:', typeof feather !== 'undefined');
+        console.log('Custom elements supported:', 'customElements' in window);
+        
+        // Add loading animation for therapist cards
+        const therapistCards = document.querySelectorAll('.group');
+        if (therapistCards.length > 0) {
+            therapistCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        }
+    </script>
+</body>
+</html>
